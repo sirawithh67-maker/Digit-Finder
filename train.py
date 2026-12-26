@@ -113,9 +113,14 @@ def main():
         "mAP50": round(float(metrics.box.map50), 4),
         "mAP50-95": round(float(metrics.box.map), 4),
     }
-    temporary = MODELS / "best.tmp"
-    shutil.copyfile(checkpoint, temporary)
-    temporary.replace(MODELS / "best.pt")
+    exported = Path(YOLO(str(checkpoint)).export(
+        format="onnx", imgsz=SIZE, opset=17, simplify=False,
+        nms=True, conf=0.05, iou=0.7, device="cpu",
+    ))
+    for artifact in (checkpoint, exported):
+        temporary = MODELS / f"{artifact.name}.tmp"
+        shutil.copyfile(artifact, temporary)
+        temporary.replace(MODELS / artifact.name)
     (MODELS / "metrics.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     print(json.dumps(report, indent=2))
 

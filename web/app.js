@@ -1,6 +1,7 @@
 'use strict';
 
 const fileInput = document.querySelector('#file');
+const fileLimit = document.querySelector('#file-limit');
 const dropzone = document.querySelector('#drop');
 const sampleButtons = [...document.querySelectorAll('.sample')];
 const confidence = document.querySelector('#confidence');
@@ -18,6 +19,7 @@ const colors = ['#37e1b3', '#a88bf4', '#ffc66a', '#75b2ff', '#ff91b6', '#a2e25e'
 let selectedFile = null;
 let image = null;
 let busy = false;
+let maxUploadMB = 4;
 
 function setStatus(message, isError = false) {
   status.textContent = message;
@@ -106,7 +108,7 @@ async function predict() {
 }
 
 async function selectFile(file, sampleId) {
-  if (file.size > 10 * 1024 * 1024) throw new Error('ไฟล์ภาพต้องมีขนาดไม่เกิน 10 MB');
+  if (file.size > maxUploadMB * 1024 * 1024) throw new Error(`ไฟล์ภาพต้องมีขนาดไม่เกิน ${maxUploadMB} MB`);
   const bitmap = await createImageBitmap(file).catch(() => {
     throw new Error('เปิดภาพไม่ได้ กรุณาใช้ไฟล์ JPEG, PNG หรือ WebP');
   });
@@ -161,4 +163,19 @@ dropzone.addEventListener('drop', event => {
 confidence.addEventListener('input', () => { confidenceValue.textContent = `${confidence.value}%`; });
 predictButton.addEventListener('click', () => run());
 sampleButtons.forEach(button => button.addEventListener('click', () => run({ sampleId: button.dataset.sample })));
-run({ sampleId: '1' });
+
+async function start() {
+  setBusy(true);
+  try {
+    const response = await fetch('/health');
+    if (response.ok) maxUploadMB = (await response.json()).max_upload_mb ?? maxUploadMB;
+  } catch {
+    // Use the conservative upload limit until the server responds.
+  } finally {
+    fileLimit.textContent = `JPEG, PNG, WebP · สูงสุด ${maxUploadMB} MB`;
+    setBusy(false);
+  }
+  await run({ sampleId: '1' });
+}
+
+start();

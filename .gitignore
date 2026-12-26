@@ -2,6 +2,7 @@ __pycache__/
 .ultralytics/
 /Ultralytics/
 .venv/
+.vercel/
 dataset/
 runs/
 training.log

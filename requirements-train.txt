@@ -1,0 +1,4 @@
+-r requirements.txt
+ultralytics==8.4.75
+scikit-learn==1.7.0
+onnx==1.18.0
