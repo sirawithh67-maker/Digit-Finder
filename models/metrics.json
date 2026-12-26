@@ -1,0 +1,13 @@
+{
+  "images": {
+    "train": 640,
+    "val": 120,
+    "test": 120
+  },
+  "epochs": 24,
+  "image_size": 224,
+  "precision": 0.9907,
+  "recall": 0.9875,
+  "mAP50": 0.9942,
+  "mAP50-95": 0.989
+}

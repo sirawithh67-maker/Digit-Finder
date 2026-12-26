@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f3f9">
+  <title>Digit Finder — ตรวจจับเลขลายมือ</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+  <script src="/assets/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="frame topbar-inner">
+      <div class="brand"><span class="brand-icon" aria-hidden="true">7</span> Digit Finder</div>
+      <a href="/docs">เอกสาร API <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main class="frame">
+    <section class="intro">
+      <h1>ตรวจจับเลขลายมือ<span>.</span></h1>
+      <p>อัปโหลดภาพเพื่อให้ YOLO หาตัวเลข 0–9 และแสดงกรอบพร้อมค่าความมั่นใจ</p>
+    </section>
+    <div class="workspace">
+      <section class="preview panel" aria-labelledby="preview-title">
+        <div class="panel-heading">
+          <h2 id="preview-title">ภาพตรวจจับ</h2>
+          <span id="filename" class="filename"></span>
+        </div>
+        <div id="stage" class="stage">
+          <p id="placeholder">เลือกภาพ หรือทดลองด้วยภาพตัวอย่าง</p>
+          <canvas id="canvas" role="img" aria-label="ภาพพร้อมกรอบตรวจจับตัวเลข" hidden></canvas>
+        </div>
+        <div class="preview-footer"><span class="signal" aria-hidden="true"></span><span id="status" role="status" aria-live="polite">พร้อมรับภาพ</span></div>
+      </section>
+      <div class="sidebar">
+        <section class="panel controls" aria-labelledby="upload-title">
+          <h2 id="upload-title">เลือกภาพ</h2>
+          <input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <button type="button" id="drop" class="dropzone">
+            <span class="upload-icon" aria-hidden="true">↑</span>
+            <strong>เลือกไฟล์หรือลากมาวาง</strong>
+            <small>JPEG, PNG, WebP · สูงสุด 10 MB</small>
+          </button>
+          <div class="samples" aria-label="ภาพตัวอย่าง">
+            <button type="button" class="sample" data-sample="1" aria-label="ตรวจจับภาพตัวอย่าง 1" aria-pressed="false"><img src="/assets/samples/1.jpg" alt="">ภาพ 1</button>
+            <button type="button" class="sample" data-sample="2" aria-label="ตรวจจับภาพตัวอย่าง 2" aria-pressed="false"><img src="/assets/samples/2.jpg" alt="">ภาพ 2</button>
+            <button type="button" class="sample" data-sample="3" aria-label="ตรวจจับภาพตัวอย่าง 3" aria-pressed="false"><img src="/assets/samples/3.jpg" alt="">ภาพ 3</button>
+          </div>
+          <div class="threshold"><label for="confidence">ความมั่นใจขั้นต่ำ</label><output id="confidence-value" for="confidence">35%</output></div>
+          <input type="range" id="confidence" min="5" max="95" step="5" value="35">
+          <button type="button" id="predict" class="primary" disabled>ตรวจจับตัวเลข</button>
+        </section>
+        <section class="panel results" aria-labelledby="results-title">
+          <div class="results-heading"><h2 id="results-title">ผลตรวจจับ</h2><span id="count" class="count">0</span></div>
+          <p id="empty-result" class="empty">ผลจะแสดงที่นี่หลังตรวจจับ</p>
+          <ul id="detections" class="detections" aria-label="ตัวเลขที่พบ"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
